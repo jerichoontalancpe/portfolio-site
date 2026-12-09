@@ -132,8 +132,19 @@ function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
   );
 }
 
-function SLabel({ children }: { children: React.ReactNode }) {
-  return <p className="s-label">{children}</p>;
+/* Numbered section heading with extending rule line */
+function SectionHeading({ num, title }: { num: string; title: string }) {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: "1rem", marginBottom: "2.5rem" }}>
+      <span style={{ ...mono, fontSize: "0.72rem", color: "var(--ink-faint)", letterSpacing: "0.08em", flexShrink: 0 }}>
+        {num}
+      </span>
+      <h2 style={{ fontSize: "1.5rem", fontWeight: 700, color: "var(--ink)", letterSpacing: "-0.025em", whiteSpace: "nowrap", flexShrink: 0 }}>
+        {title}
+      </h2>
+      <div style={{ flex: 1, height: 1, background: "linear-gradient(to right, var(--border-mid), transparent)" }} />
+    </div>
+  );
 }
 
 function Divider() {
@@ -357,7 +368,9 @@ export default function Desk() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, ease: "easeOut" as const }}
               >
-                <SLabel>Pre-Sales Technical Engineer</SLabel>
+                <p style={{ ...mono, fontSize: "0.7rem", color: "var(--ink-muted)", letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: "0.75rem" }}>
+                  Pre-Sales Technical Engineer
+                </p>
                 <h1 style={{ fontSize: "clamp(2.8rem, 5.5vw, 4rem)", fontWeight: 800, color: "var(--ink)", letterSpacing: "-0.035em", lineHeight: 1.08, marginBottom: "1.25rem", marginTop: "0.4rem" }}>
                   Jericho<br />Ontalan.
                 </h1>
@@ -384,12 +397,16 @@ export default function Desk() {
                     onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.borderColor = "var(--border-mid)"; (e.currentTarget as HTMLAnchorElement).style.color = "var(--ink-soft)"; }}
                   >Download CV</a>
                 </div>
-                <div style={{ display: "flex", gap: "2.5rem", paddingTop: "1.5rem", borderTop: "1px solid var(--border)" }}>
-                  {[{ n: "3+", l: "Years Experience" }, { n: "100+", l: "Students Taught" }, { n: "16", l: "Monitoring Stations" }].map(({ n, l }) => (
-                    <div key={l}>
-                      <p style={{ fontSize: "1.6rem", fontWeight: 800, color: "var(--ink)", letterSpacing: "-0.03em", lineHeight: 1 }}>{n}</p>
-                      <p style={{ fontSize: "0.74rem", color: "var(--ink-muted)", marginTop: 4 }}>{l}</p>
-                    </div>
+                {/* Role tags row — replaces the stats */}
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 8, paddingTop: "1.5rem", borderTop: "1px solid var(--border)" }}>
+                  {[
+                    "Pre-Sales Engineering",
+                    "Cloud Architecture",
+                    "IT Infrastructure",
+                    "Graphic Design",
+                    "Education",
+                  ].map((tag) => (
+                    <span key={tag} className="chip" style={{ fontSize: "0.72rem" }}>{tag}</span>
                   ))}
                 </div>
               </motion.div>
@@ -419,8 +436,7 @@ export default function Desk() {
             <Reveal>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3.5rem", alignItems: "start" }}>
                 <div>
-                  <SLabel>About</SLabel>
-                  <h2 style={{ fontSize: "1.75rem", fontWeight: 700, color: "var(--ink)", marginBottom: "1.25rem", letterSpacing: "-0.025em" }}>Who I Am</h2>
+                  <SectionHeading num="01" title="About" />
                   <p style={{ fontSize: "0.925rem", color: "var(--ink-muted)", lineHeight: 1.8, marginBottom: "1rem" }}>
                     Computer Engineering graduate from Pamantasan ng Lungsod ng San Pablo with a background spanning cloud support, pre-sales engineering, and academic instruction.
                   </p>
@@ -477,8 +493,7 @@ export default function Desk() {
           {/* ══ EXPERIENCE ════════════════════════════════════ */}
           <section id="experience" className="section">
             <Reveal>
-              <SLabel>Experience</SLabel>
-              <h2 style={{ fontSize: "1.75rem", fontWeight: 700, color: "var(--ink)", marginBottom: "2rem", letterSpacing: "-0.025em" }}>Work History</h2>
+              <SectionHeading num="02" title="Work History" />
               <ExpTabs />
             </Reveal>
           </section>
@@ -488,8 +503,7 @@ export default function Desk() {
           {/* ══ EDUCATION ═════════════════════════════════════ */}
           <section id="education" className="section">
             <Reveal>
-              <SLabel>Education</SLabel>
-              <h2 style={{ fontSize: "1.75rem", fontWeight: 700, color: "var(--ink)", marginBottom: "2rem", letterSpacing: "-0.025em" }}>Academic Background</h2>
+              <SectionHeading num="03" title="Academic Background" />
               <div style={{ display: "flex", flexDirection: "column", gap: 10, maxWidth: 660 }}>
                 {EDUCATION.map((ed, i) => (
                   <div key={i} className="card" style={{ padding: "1.25rem 1.5rem" }}>
@@ -522,8 +536,7 @@ export default function Desk() {
           {/* ══ SKILLS ════════════════════════════════════════ */}
           <section id="skills" className="section">
             <Reveal>
-              <SLabel>Skills</SLabel>
-              <h2 style={{ fontSize: "1.75rem", fontWeight: 700, color: "var(--ink)", marginBottom: "2rem", letterSpacing: "-0.025em" }}>What I Bring</h2>
+              <SectionHeading num="04" title="What I Bring" />
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: 10, marginBottom: 32 }}>
                 {SKILLS.map((g, i) => (
                   <motion.div
@@ -563,39 +576,94 @@ export default function Desk() {
           {/* ══ PROJECTS ══════════════════════════════════════ */}
           <section id="projects" className="section">
             <Reveal>
-              <SLabel>Projects</SLabel>
-              <h2 style={{ fontSize: "1.75rem", fontWeight: 700, color: "var(--ink)", marginBottom: "2rem", letterSpacing: "-0.025em" }}>What I&apos;ve Built</h2>
+              <SectionHeading num="05" title="What I've Built" />
 
-              {/* Featured */}
+              {/* ── Laguna Lake Case Study ── */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, ease: "easeOut" as const }}
-                className="card"
-                style={{ overflow: "hidden", marginBottom: 12, cursor: "pointer" }}
-                onClick={() => setOpenProject(PROJECTS[0])}
+                transition={{ duration: 0.55, ease: "easeOut" as const }}
+                style={{ marginBottom: 12 }}
               >
-                <div style={{ display: "grid", gridTemplateColumns: "1.1fr 1fr" }}>
-                  <div style={{ position: "relative", minHeight: 240, overflow: "hidden" }}>
-                    <Image src={PROJECTS[0].preview!} alt={PROJECTS[0].title} fill style={{ objectFit: "cover", objectPosition: "top", transition: "transform 0.6s ease" }}
-                      sizes="50vw"
-                      onMouseEnter={(e) => ((e.currentTarget as HTMLImageElement).style.transform = "scale(1.03)")}
+                {/* Full-width screenshot */}
+                <div
+                  className="card"
+                  style={{ overflow: "hidden", cursor: "pointer", marginBottom: 2 }}
+                  onClick={() => setOpenProject(PROJECTS[0])}
+                  data-cursor-hover
+                >
+                  <div style={{ position: "relative", height: 340, overflow: "hidden" }}>
+                    <Image
+                      src={PROJECTS[0].preview!}
+                      alt={PROJECTS[0].title}
+                      fill
+                      style={{ objectFit: "cover", objectPosition: "top", transition: "transform 0.7s ease" }}
+                      sizes="1080px"
+                      priority
+                      onMouseEnter={(e) => ((e.currentTarget as HTMLImageElement).style.transform = "scale(1.02)")}
                       onMouseLeave={(e) => ((e.currentTarget as HTMLImageElement).style.transform = "scale(1)")}
                     />
-                  </div>
-                  <div style={{ padding: "2rem" }}>
-                    <span style={{ fontSize: "0.68rem", ...mono, color: "var(--ink-muted)", letterSpacing: "0.1em", display: "block", marginBottom: 10, textTransform: "uppercase" }}>Featured</span>
-                    <h3 style={{ fontSize: "1rem", fontWeight: 600, color: "var(--ink)", lineHeight: 1.4, marginBottom: 10 }}>{PROJECTS[0].title}</h3>
-                    <p style={{ fontSize: "0.845rem", color: "var(--ink-muted)", lineHeight: 1.7, marginBottom: 16 }}>{PROJECTS[0].description}</p>
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: 5, marginBottom: 18 }}>
-                      {PROJECTS[0].tags.map((t) => <span key={t} className="chip">{t}</span>)}
+                    {/* Gradient overlay at bottom */}
+                    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(255,255,255,0.95) 0%, transparent 50%)" }} />
+                    {/* Featured label top-left */}
+                    <div style={{ position: "absolute", top: 20, left: 20 }}>
+                      <span style={{ ...mono, fontSize: "0.65rem", color: "var(--ink-muted)", letterSpacing: "0.12em", textTransform: "uppercase", background: "rgba(255,255,255,0.9)", border: "1px solid var(--border)", borderRadius: 3, padding: "3px 10px", backdropFilter: "blur(4px)" }}>
+                        Featured Project
+                      </span>
                     </div>
-                    <div style={{ display: "flex", gap: 14 }}>
-                      {PROJECTS[0].link && <a href={PROJECTS[0].link} target="_blank" rel="noopener noreferrer" style={{ fontSize: "0.8rem", fontWeight: 600, color: "var(--ink)", textDecoration: "none", display: "flex", alignItems: "center", gap: 4 }} onClick={(e) => e.stopPropagation()}>
-                        Live Site <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                      </a>}
-                      {PROJECTS[0].repo && <a href={PROJECTS[0].repo} target="_blank" rel="noopener noreferrer" style={{ fontSize: "0.8rem", color: "var(--ink-muted)", textDecoration: "none" }} onClick={(e) => e.stopPropagation()}>GitHub</a>}
+                  </div>
+
+                  {/* Case study body */}
+                  <div style={{ padding: "2rem 2.5rem 2.5rem" }}>
+                    <div style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: "2rem", alignItems: "start" }}>
+                      <div>
+                        <h3 style={{ fontSize: "1.2rem", fontWeight: 700, color: "var(--ink)", lineHeight: 1.3, marginBottom: "0.75rem", letterSpacing: "-0.02em" }}>
+                          {PROJECTS[0].title}
+                        </h3>
+
+                        {/* Three-column case study pillars */}
+                        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "1.5rem", marginBottom: "1.5rem", paddingBottom: "1.5rem", borderBottom: "1px solid var(--border)" }}>
+                          {[
+                            { label: "Problem", text: "No accessible, visual tool existed for public stakeholders to interpret LLDA water quality data across Laguna de Bay's 16 stations." },
+                            { label: "Role", text: "Sole developer — designed and built the full stack: data pipeline, interactive map, charts, and sortable tables." },
+                            { label: "Outcome", text: "Live portal benchmarking all stations against DENR Class C standards, with filterable parameters and trend visualization." },
+                          ].map(({ label, text }) => (
+                            <div key={label}>
+                              <p style={{ ...mono, fontSize: "0.65rem", color: "var(--ink-faint)", textTransform: "uppercase", letterSpacing: "0.12em", marginBottom: 6 }}>{label}</p>
+                              <p style={{ fontSize: "0.82rem", color: "var(--ink-muted)", lineHeight: 1.65 }}>{text}</p>
+                            </div>
+                          ))}
+                        </div>
+
+                        <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
+                          {PROJECTS[0].tags.map((t) => <span key={t} className="chip">{t}</span>)}
+                        </div>
+                      </div>
+
+                      <div style={{ display: "flex", flexDirection: "column", gap: 8, minWidth: 120, alignItems: "flex-end" }}>
+                        <span style={{ ...mono, fontSize: "0.72rem", color: "var(--ink-faint)" }}>{PROJECTS[0].year}</span>
+                        {PROJECTS[0].link && (
+                          <a href={PROJECTS[0].link} target="_blank" rel="noopener noreferrer"
+                            style={{ padding: "8px 18px", borderRadius: 4, background: "var(--ink)", color: "#fff", fontSize: "0.78rem", fontWeight: 600, textDecoration: "none", whiteSpace: "nowrap", transition: "opacity 0.15s" }}
+                            onClick={(e) => e.stopPropagation()}
+                            onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.opacity = "0.8")}
+                            onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.opacity = "1")}
+                          >
+                            Live Site ↗
+                          </a>
+                        )}
+                        {PROJECTS[0].repo && (
+                          <a href={PROJECTS[0].repo} target="_blank" rel="noopener noreferrer"
+                            style={{ padding: "8px 18px", borderRadius: 4, border: "1px solid var(--border-mid)", color: "var(--ink-soft)", fontSize: "0.78rem", textDecoration: "none", whiteSpace: "nowrap", transition: "border-color 0.15s, color 0.15s" }}
+                            onClick={(e) => e.stopPropagation()}
+                            onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.borderColor = "var(--ink)"; (e.currentTarget as HTMLAnchorElement).style.color = "var(--ink)"; }}
+                            onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.borderColor = "var(--border-mid)"; (e.currentTarget as HTMLAnchorElement).style.color = "var(--ink-soft)"; }}
+                          >
+                            GitHub
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -643,8 +711,7 @@ export default function Desk() {
           {/* ══ DESIGN ════════════════════════════════════════ */}
           <section id="design" className="section">
             <Reveal>
-              <SLabel>Creative Work</SLabel>
-              <h2 style={{ fontSize: "1.75rem", fontWeight: 700, color: "var(--ink)", marginBottom: "1.5rem", letterSpacing: "-0.025em" }}>Design Portfolio</h2>
+              <SectionHeading num="06" title="Design Portfolio" />
               <DesignGallery />
             </Reveal>
           </section>
@@ -656,8 +723,7 @@ export default function Desk() {
             <Reveal>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "4rem", alignItems: "start" }}>
                 <div>
-                  <SLabel>Contact</SLabel>
-                  <h2 style={{ fontSize: "1.75rem", fontWeight: 700, color: "var(--ink)", marginBottom: "1.25rem", letterSpacing: "-0.025em" }}>Let&apos;s Connect</h2>
+                  <SectionHeading num="07" title="Let's Connect" />
                   <p style={{ fontSize: "0.925rem", color: "var(--ink-muted)", lineHeight: 1.8 }}>
                     Open to new opportunities, consulting engagements, or a good conversation about cloud, tech, or design.
                   </p>
