@@ -1,108 +1,75 @@
 "use client";
 import { motion } from "framer-motion";
 
-const skillGroups = [
+const groups = [
   {
-    category: "Cloud & Infrastructure",
-    color: "text-sky-400",
-    bg: "from-sky-500/10 to-sky-600/5",
-    border: "border-sky-500/20",
+    label: "Cloud & Infrastructure",
     skills: ["AWS Fundamentals", "Cloud Architecture", "Security Groups", "File Migration", "System Administration", "IT Infrastructure"],
   },
   {
-    category: "Networking",
-    color: "text-indigo-400",
-    bg: "from-indigo-500/10 to-indigo-600/5",
-    border: "border-indigo-500/20",
+    label: "Networking",
     skills: ["CCNA (Trained)", "Network Configuration", "IP Addressing", "Hardware Maintenance", "Troubleshooting"],
   },
   {
-    category: "Pre-Sales & Business",
-    color: "text-emerald-400",
-    bg: "from-emerald-500/10 to-emerald-600/5",
-    border: "border-emerald-500/20",
+    label: "Pre-Sales & Business",
     skills: ["BANTC Framework", "Solution Design", "Cost Estimation", "Client Presentations", "Technical Consultancy", "Proposal Writing"],
   },
   {
-    category: "Development",
-    color: "text-violet-400",
-    bg: "from-violet-500/10 to-violet-600/5",
-    border: "border-violet-500/20",
+    label: "Development",
     skills: ["JavaScript", "TypeScript", "React / Next.js", "Node.js", "HTML & CSS", "SQLite"],
   },
   {
-    category: "Creative & Design",
-    color: "text-pink-400",
-    bg: "from-pink-500/10 to-pink-600/5",
-    border: "border-pink-500/20",
+    label: "Creative & Design",
     skills: ["Graphic Design", "Branding", "Infographics", "Print Layout", "Visual Content"],
   },
   {
-    category: "Soft Skills",
-    color: "text-amber-400",
-    bg: "from-amber-500/10 to-amber-600/5",
-    border: "border-amber-500/20",
+    label: "Soft Skills",
     skills: ["Technical Writing", "Teaching & Mentorship", "Lean Six Sigma (Yellow Belt)", "Team Leadership", "Client Communication"],
   },
 ];
 
-const certifications = [
-  {
-    name: "CCNA Training",
-    org: "MNET IT Solutions Inc.",
-    date: "Mar 2026",
-    color: "text-sky-400",
-  },
-  {
-    name: "Lean Six Sigma Yellow Belt",
-    org: "6 Sigma Belt Guru Inc.",
-    date: "Aug 2025",
-    color: "text-emerald-400",
-  },
-  {
-    name: "Basic Occupational Health & Safety",
-    org: "Serendipity Multi Purpose Cooperative",
-    date: "Nov 2024",
-    color: "text-violet-400",
-  },
+const certs = [
+  { name: "CCNA Training", org: "MNET IT Solutions Inc.", date: "Mar 2026" },
+  { name: "Lean Six Sigma Yellow Belt", org: "6 Sigma Belt Guru Inc.", date: "Aug 2025" },
+  { name: "Basic Occupational Health & Safety", org: "Serendipity Multi Purpose Cooperative", date: "Nov 2024" },
 ];
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-28 px-6 relative">
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#080d1a]/40 to-transparent pointer-events-none" />
-
-      <div className="max-w-6xl mx-auto relative">
+    <section id="skills" className="section">
+      <div className="container">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-16"
+          transition={{ duration: 0.5 }}
+          className="mb-10"
         >
-          <p className="section-label mb-3">Skills</p>
-          <h2 className="text-4xl md:text-5xl font-bold">
-            What I <span className="gradient-text">Bring</span>
+          <p className="section-label">Skills</p>
+          <h2 className="text-3xl font-bold" style={{ color: "var(--text)" }}>
+            What I Bring
           </h2>
-          <div className="mt-4 h-px w-20 bg-gradient-to-r from-[#38bdf8] to-transparent" />
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mb-16">
-          {skillGroups.map((group, i) => (
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-14">
+          {groups.map((g, i) => (
             <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
+              key={g.label}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.07 }}
-              className={`card-glow p-6 bg-gradient-to-br ${group.bg} border ${group.border}`}
+              className="card p-5"
             >
-              <div className="flex items-center gap-2 mb-4">
-                <h3 className={`font-semibold text-sm ${group.color}`}>{group.category}</h3>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {group.skills.map((skill) => (
-                  <span key={skill} className="skill-chip">{skill}</span>
+              <p
+                className="text-xs font-semibold mb-3 uppercase tracking-wider"
+                style={{ fontFamily: "'SF Mono', monospace", color: "var(--blue)" }}
+              >
+                {g.label}
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {g.skills.map((s) => (
+                  <span key={s} className="chip">{s}</span>
                 ))}
               </div>
             </motion.div>
@@ -111,28 +78,41 @@ export default function Skills() {
 
         {/* Certifications */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
         >
-          <h3 className="text-xl font-bold mb-6">Certifications & Trainings</h3>
-          <div className="grid md:grid-cols-3 gap-5">
-            {certifications.map((cert, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.08 }}
-                className="card-glow p-5 group"
+          <p
+            className="text-xs uppercase tracking-wider mb-5"
+            style={{ fontFamily: "'SF Mono', monospace", color: "var(--text-muted)" }}
+          >
+            Certifications & Trainings
+          </p>
+          <div
+            className="rounded-lg overflow-hidden"
+            style={{ border: "1px solid var(--border)" }}
+          >
+            {certs.map((c, i) => (
+              <div
+                key={c.name}
+                className="flex items-center justify-between gap-4 px-5 py-4"
+                style={{
+                  borderTop: i > 0 ? "1px solid var(--border-soft)" : "none",
+                  background: "var(--bg-2)",
+                }}
               >
                 <div>
-                  <p className={`font-semibold text-sm ${cert.color}`}>{cert.name}</p>
-                  <p className="text-[#64748b] text-xs mt-1">{cert.org}</p>
-                  <p className="text-[#38bdf8] text-xs mt-1 opacity-70">{cert.date}</p>
+                  <p className="text-sm font-medium" style={{ color: "var(--text)" }}>{c.name}</p>
+                  <p className="text-xs mt-0.5" style={{ color: "var(--text-muted)" }}>{c.org}</p>
                 </div>
-              </motion.div>
+                <span
+                  className="text-xs shrink-0"
+                  style={{ fontFamily: "'SF Mono', monospace", color: "var(--text-muted)" }}
+                >
+                  {c.date}
+                </span>
+              </div>
             ))}
           </div>
         </motion.div>

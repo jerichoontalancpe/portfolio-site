@@ -3,25 +3,36 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const links = [
-  { num: "01.", label: "About",      href: "#about" },
-  { num: "02.", label: "Experience", href: "#experience" },
-  { num: "03.", label: "Education",  href: "#education" },
-  { num: "04.", label: "Skills",     href: "#skills" },
-  { num: "05.", label: "Projects",   href: "#projects" },
-  { num: "06.", label: "Design",     href: "#design" },
-  { num: "07.", label: "Contact",    href: "#contact" },
+  { label: "About",      href: "#about" },
+  { label: "Experience", href: "#experience" },
+  { label: "Education",  href: "#education" },
+  { label: "Skills",     href: "#skills" },
+  { label: "Projects",   href: "#projects" },
+  { label: "Design",     href: "#design" },
+  { label: "Contact",    href: "#contact" },
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const [scrolled, setScrolled]   = useState(false);
+  const [progress, setProgress]   = useState(0);
+  const [active, setActive]       = useState("");
+  const [menuOpen, setMenuOpen]   = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 50);
+      const scrollY = window.scrollY;
+      setScrolled(scrollY > 40);
       const total = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(total > 0 ? (window.scrollY / total) * 100 : 0);
+      setProgress(total > 0 ? (scrollY / total) * 100 : 0);
+
+      // Active section detection
+      const sections = links.map((l) => l.href.slice(1));
+      let current = "";
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 100) current = id;
+      }
+      setActive(current);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -29,49 +40,77 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Scroll progress line */}
-      <div className="scroll-line" style={{ width: `${progress}%` }} />
+      <div className="progress-bar" style={{ width: `${progress}%` }} />
 
-      <motion.header
-        initial={{ y: -70 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.4, ease: "easeOut" }}
-        className={`navbar ${scrolled ? "scrolled" : ""}`}
-      >
+      <header className={`navbar ${scrolled ? "scrolled" : ""}`}>
         {/* Logo */}
-        <a
-          href="#"
-          className="relative w-9 h-9 flex items-center justify-center group"
-          aria-label="Home"
-        >
-          <svg viewBox="0 0 84 96" className="w-9 h-9 text-[#64ffda]" fill="none" stroke="currentColor" strokeWidth="5">
-            <polygon points="42 5 79 25 79 71 42 91 5 71 5 25" />
-          </svg>
-          <span
-            className="absolute text-[#64ffda] font-bold text-sm"
-            style={{ fontFamily: "'SF Mono', monospace" }}
+        <a href="#" className="flex items-center gap-2 group" aria-label="Home">
+          <div
+            className="w-8 h-8 rounded flex items-center justify-center text-xs font-bold transition-colors"
+            style={{
+              background: "rgba(88,166,255,0.1)",
+              border: "1px solid rgba(88,166,255,0.25)",
+              color: "var(--blue)",
+              fontFamily: "'SF Mono', monospace",
+            }}
           >
-            J
+            JO
+          </div>
+          <span
+            className="text-sm font-medium hidden sm:block"
+            style={{ color: "var(--text-muted)" }}
+          >
+            Jericho Ontalan
           </span>
         </a>
 
         {/* Desktop nav */}
         <nav className="hidden md:flex items-center gap-1">
-          {links.map(({ num, label, href }) => (
-            <a
-              key={href}
-              href={href}
-              className="px-3 py-2 text-sm text-[#a8b2d1] hover:text-[#64ffda] transition-colors duration-200"
-            >
-              <span className="mono text-[#64ffda] mr-1">{num}</span>
-              {label}
-            </a>
-          ))}
+          {links.map(({ label, href }) => {
+            const id = href.slice(1);
+            const isActive = active === id;
+            return (
+              <a
+                key={href}
+                href={href}
+                className="relative px-3 py-1.5 text-sm rounded transition-colors"
+                style={{ color: isActive ? "var(--text)" : "var(--text-muted)" }}
+                onMouseEnter={(e) =>
+                  !isActive && ((e.currentTarget as HTMLAnchorElement).style.color = "var(--text-soft)")
+                }
+                onMouseLeave={(e) =>
+                  !isActive && ((e.currentTarget as HTMLAnchorElement).style.color = "var(--text-muted)")
+                }
+              >
+                {label}
+                {isActive && (
+                  <motion.div
+                    layoutId="nav-pill"
+                    className="absolute inset-0 rounded"
+                    style={{ background: "rgba(88,166,255,0.08)", zIndex: -1 }}
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  />
+                )}
+              </a>
+            );
+          })}
           <a
             href="/Ontalan-Jericho-CV-2026.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-outline ml-4 text-xs"
+            className="ml-3 px-4 py-1.5 text-sm rounded border transition-all"
+            style={{
+              borderColor: "rgba(88,166,255,0.4)",
+              color: "var(--blue)",
+              fontFamily: "'SF Mono', monospace",
+              fontSize: "0.75rem",
+            }}
+            onMouseEnter={(e) => {
+              (e.currentTarget as HTMLAnchorElement).style.background = "rgba(88,166,255,0.08)";
+            }}
+            onMouseLeave={(e) => {
+              (e.currentTarget as HTMLAnchorElement).style.background = "transparent";
+            }}
           >
             Resume
           </a>
@@ -79,65 +118,99 @@ export default function Navbar() {
 
         {/* Mobile hamburger */}
         <button
-          onClick={() => setOpen(!open)}
-          className="md:hidden p-2 text-[#64ffda] z-50 relative"
+          className="md:hidden p-2 rounded"
+          onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
+          style={{ color: "var(--text-muted)" }}
         >
-          <div className="w-6 flex flex-col gap-[5px]">
-            <span className={`block h-px bg-[#64ffda] transition-all duration-300 ${open ? "rotate-45 translate-y-1.5" : ""}`} />
-            <span className={`block h-px bg-[#64ffda] transition-all duration-300 ${open ? "opacity-0 w-0" : "w-full"}`} />
-            <span className={`block h-px bg-[#64ffda] transition-all duration-300 ${open ? "-rotate-45 -translate-y-1.5" : ""}`} />
+          <div className="w-5 flex flex-col gap-[5px]">
+            <span
+              className="block h-px transition-all duration-200"
+              style={{
+                background: "currentColor",
+                transform: menuOpen ? "rotate(45deg) translateY(6px)" : "none",
+              }}
+            />
+            <span
+              className="block h-px transition-all duration-200"
+              style={{
+                background: "currentColor",
+                opacity: menuOpen ? 0 : 1,
+              }}
+            />
+            <span
+              className="block h-px transition-all duration-200"
+              style={{
+                background: "currentColor",
+                transform: menuOpen ? "rotate(-45deg) translateY(-6px)" : "none",
+              }}
+            />
           </div>
         </button>
-      </motion.header>
+      </header>
 
-      {/* Mobile aside menu */}
+      {/* Mobile drawer */}
       <AnimatePresence>
-        {open && (
+        {menuOpen && (
           <>
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-[#020c1b]/60 z-40 md:hidden"
-              onClick={() => setOpen(false)}
+              className="fixed inset-0 z-40 md:hidden"
+              style={{ background: "rgba(13,17,23,0.6)", backdropFilter: "blur(4px)" }}
+              onClick={() => setMenuOpen(false)}
             />
-            <motion.aside
+            <motion.nav
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
-              transition={{ type: "tween", duration: 0.25 }}
-              className="fixed top-0 right-0 bottom-0 w-72 bg-[#112240] z-40 md:hidden flex flex-col items-center justify-center gap-8 shadow-2xl"
+              transition={{ type: "tween", duration: 0.22 }}
+              className="fixed top-0 right-0 bottom-0 z-40 md:hidden flex flex-col justify-center items-center gap-6"
+              style={{
+                width: 260,
+                background: "var(--bg-2)",
+                borderLeft: "1px solid var(--border)",
+              }}
             >
-              <nav className="flex flex-col items-center gap-5">
-                {links.map(({ num, label, href }, i) => (
-                  <motion.a
-                    key={href}
-                    href={href}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.05 + 0.1 }}
-                    onClick={() => setOpen(false)}
-                    className="text-center"
-                  >
-                    <div className="mono text-[#64ffda] text-xs mb-0.5">{num}</div>
-                    <div className="text-[#ccd6f6] text-lg font-medium hover:text-[#64ffda] transition-colors">{label}</div>
-                  </motion.a>
-                ))}
+              {links.map(({ label, href }, i) => (
                 <motion.a
-                  href="/Ontalan-Jericho-CV-2026.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.45 }}
-                  onClick={() => setOpen(false)}
-                  className="btn-outline mt-4"
+                  key={href}
+                  href={href}
+                  initial={{ opacity: 0, x: 16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.04 + 0.06 }}
+                  onClick={() => setMenuOpen(false)}
+                  className="text-base font-medium transition-colors"
+                  style={{ color: "var(--text-soft)" }}
+                  onMouseEnter={(e) =>
+                    ((e.currentTarget as HTMLAnchorElement).style.color = "var(--blue)")
+                  }
+                  onMouseLeave={(e) =>
+                    ((e.currentTarget as HTMLAnchorElement).style.color = "var(--text-soft)")
+                  }
                 >
-                  Resume
+                  {label}
                 </motion.a>
-              </nav>
-            </motion.aside>
+              ))}
+              <motion.a
+                href="/Ontalan-Jericho-CV-2026.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.42 }}
+                onClick={() => setMenuOpen(false)}
+                className="px-5 py-2 rounded border text-sm mt-2"
+                style={{
+                  borderColor: "rgba(88,166,255,0.4)",
+                  color: "var(--blue)",
+                  fontFamily: "'SF Mono', monospace",
+                }}
+              >
+                Resume
+              </motion.a>
+            </motion.nav>
           </>
         )}
       </AnimatePresence>

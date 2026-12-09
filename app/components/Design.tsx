@@ -4,160 +4,103 @@ import Image from "next/image";
 import { useState } from "react";
 
 const designs = [
-  {
-    src: "/graphics1.jpg",
-    alt: "Social Media Graphics Collection",
-    label: "Social Media Graphics",
-    desc: "Academic & organizational visual content",
-    category: "Digital",
-  },
-  {
-    src: "/graphics2.png",
-    alt: "Lanyard & Branding Design",
-    label: "Lanyard & Branding",
-    desc: "Branded merchandise for academic organizations",
-    category: "Print",
-  },
-  {
-    src: "/kare-1.png",
-    alt: "Kare Gradient Logo 1",
-    label: "Kare Gradient – Logo",
-    desc: "Brand logo design with gradient treatment",
-    category: "Branding",
-  },
-  {
-    src: "/kare-2.png",
-    alt: "Kare Gradient Logo 2",
-    label: "Kare Gradient – Variant 2",
-    desc: "Brand logo design with gradient treatment",
-    category: "Branding",
-  },
-  {
-    src: "/kare-3.png",
-    alt: "Kare Gradient Logo 3",
-    label: "Kare Gradient – Variant 3",
-    desc: "Brand logo design with gradient treatment",
-    category: "Branding",
-  },
-  {
-    src: "/kare-4.png",
-    alt: "Kare Gradient Logo 4",
-    label: "Kare Gradient – Variant 4",
-    desc: "Brand logo design with gradient treatment",
-    category: "Branding",
-  },
-  {
-    src: "/brochure-1.jpg",
-    alt: "Brochure Design Page 1",
-    label: "Brochure Design – Front",
-    desc: "Print-ready brochure layout and design",
-    category: "Print",
-  },
-  {
-    src: "/brochure-2.jpg",
-    alt: "Brochure Design Page 2",
-    label: "Brochure Design – Back",
-    desc: "Print-ready brochure layout and design",
-    category: "Print",
-  },
-  {
-    src: "/jacket-design.png",
-    alt: "Jacket Design",
-    label: "Jacket Design",
-    desc: "Apparel graphic design for student organizations",
-    category: "Print",
-  },
+  { src: "/graphics1.jpg",     alt: "Social Media Graphics",   label: "Social Media Graphics",    category: "Digital" },
+  { src: "/graphics2.png",     alt: "Lanyard & Branding",      label: "Lanyard & Branding",        category: "Print" },
+  { src: "/kare-1.png",        alt: "Kare Logo Variant 1",     label: "Kare Gradient – Logo",      category: "Branding" },
+  { src: "/kare-2.png",        alt: "Kare Logo Variant 2",     label: "Kare Gradient – Variant 2", category: "Branding" },
+  { src: "/kare-3.png",        alt: "Kare Logo Variant 3",     label: "Kare Gradient – Variant 3", category: "Branding" },
+  { src: "/kare-4.png",        alt: "Kare Logo Variant 4",     label: "Kare Gradient – Variant 4", category: "Branding" },
+  { src: "/brochure-1.jpg",    alt: "Brochure Front",          label: "Brochure Design – Front",   category: "Print" },
+  { src: "/brochure-2.jpg",    alt: "Brochure Back",           label: "Brochure Design – Back",    category: "Print" },
+  { src: "/jacket-design.png", alt: "Jacket Design",           label: "Jacket Design",             category: "Print" },
 ];
 
-const categories = ["All", "Digital", "Print", "Branding"];
+const filters = ["All", "Digital", "Print", "Branding"];
 
 export default function Design() {
-  const [selected, setSelected] = useState<null | typeof designs[0]>(null);
-  const [filter, setFilter] = useState("All");
+  const [filter, setFilter]   = useState("All");
+  const [lightbox, setLightbox] = useState<typeof designs[0] | null>(null);
 
-  const filtered = filter === "All" ? designs : designs.filter((d) => d.category === filter);
+  const visible = filter === "All" ? designs : designs.filter((d) => d.category === filter);
 
   return (
-    <section id="design" className="py-28 px-6 relative">
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#080d1a]/40 to-transparent pointer-events-none" />
-
-      <div className="max-w-6xl mx-auto relative">
+    <section id="design" className="section">
+      <div className="container">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-10"
+          transition={{ duration: 0.5 }}
+          className="mb-8"
         >
-          <p className="section-label mb-3">Creative Work</p>
-          <h2 className="text-4xl md:text-5xl font-bold">
-            Design <span className="gradient-text">Portfolio</span>
+          <p className="section-label">Creative Work</p>
+          <h2 className="text-3xl font-bold" style={{ color: "var(--text)" }}>
+            Design Portfolio
           </h2>
-          <div className="mt-4 h-px w-20 bg-gradient-to-r from-[#38bdf8] to-transparent" />
         </motion.div>
 
-        {/* Filter tabs */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="flex gap-2 mb-10 flex-wrap"
-        >
-          {categories.map((cat) => (
+        {/* Filters */}
+        <div className="flex gap-2 mb-8 flex-wrap">
+          {filters.map((f) => (
             <button
-              key={cat}
-              onClick={() => setFilter(cat)}
-              className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
-                filter === cat
-                  ? "bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/40"
-                  : "text-[#64748b] border border-[#38bdf8]/10 hover:text-white hover:border-[#38bdf8]/25"
-              }`}
+              key={f}
+              onClick={() => setFilter(f)}
+              className="px-4 py-1.5 rounded text-sm transition-all"
+              style={{
+                background: filter === f ? "rgba(88,166,255,0.12)" : "transparent",
+                color: filter === f ? "var(--blue)" : "var(--text-muted)",
+                border: filter === f ? "1px solid rgba(88,166,255,0.3)" : "1px solid var(--border)",
+                fontFamily: "'SF Mono', monospace",
+                fontSize: "0.75rem",
+              }}
+              onMouseEnter={(e) => {
+                if (filter !== f) (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(88,166,255,0.2)";
+              }}
+              onMouseLeave={(e) => {
+                if (filter !== f) (e.currentTarget as HTMLButtonElement).style.borderColor = "var(--border)";
+              }}
             >
-              {cat}
+              {f}
             </button>
           ))}
-        </motion.div>
+        </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-          {filtered.map((design, i) => (
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+          {visible.map((d, i) => (
             <motion.button
-              key={design.src}
-              initial={{ opacity: 0, scale: 0.95 }}
+              key={d.src}
+              initial={{ opacity: 0, scale: 0.97 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.05 }}
-              onClick={() => setSelected(design)}
-              className="card-glow overflow-hidden group text-left relative"
+              transition={{ duration: 0.35, delay: i * 0.04 }}
+              onClick={() => setLightbox(d)}
+              className="card overflow-hidden group text-left"
             >
-              <div className="relative overflow-hidden img-shine aspect-video">
+              <div className="relative aspect-video overflow-hidden">
                 <Image
-                  src={design.src}
-                  alt={design.alt}
-                  width={600}
-                  height={400}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  src={d.src}
+                  alt={d.alt}
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width:768px) 50vw, 33vw"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#04070f] via-transparent to-transparent opacity-70" />
-
-                {/* Overlay on hover */}
-                <div className="absolute inset-0 bg-[#04070f]/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                  <div className="text-white text-sm font-semibold flex items-center gap-2">
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
-                    </svg>
-                    View
-                  </div>
+                <div
+                  className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                  style={{ background: "rgba(13,17,23,0.6)" }}
+                >
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="white" strokeWidth="1.5">
+                    <circle cx="9" cy="9" r="6" />
+                    <path d="M14 14l4 4" strokeLinecap="round" />
+                    <path d="M9 6v6M6 9h6" strokeLinecap="round" />
+                  </svg>
                 </div>
               </div>
-              <div className="p-4">
-                <div className="flex items-start justify-between">
-                  <div>
-                    <p className="text-sm font-semibold text-white leading-snug">{design.label}</p>
-                    <p className="text-[#64748b] text-xs mt-0.5">{design.desc}</p>
-                  </div>
-                  <span className="tag shrink-0 ml-2">{design.category}</span>
-                </div>
+              <div className="px-4 py-3 flex items-center justify-between">
+                <p className="text-xs font-medium truncate" style={{ color: "var(--text-soft)" }}>
+                  {d.label}
+                </p>
+                <span className="chip ml-2 shrink-0">{d.category}</span>
               </div>
             </motion.button>
           ))}
@@ -166,45 +109,48 @@ export default function Design() {
 
       {/* Lightbox */}
       <AnimatePresence>
-        {selected && (
+        {lightbox && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4"
-            style={{ background: "rgba(4,7,15,0.95)" }}
-            onClick={() => setSelected(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center p-6"
+            style={{ background: "rgba(13,17,23,0.92)", backdropFilter: "blur(8px)" }}
+            onClick={() => setLightbox(null)}
           >
             <motion.div
-              initial={{ scale: 0.85, opacity: 0 }}
+              initial={{ scale: 0.92, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.85, opacity: 0 }}
-              transition={{ type: "spring", stiffness: 300, damping: 25 }}
-              className="relative max-w-4xl w-full"
+              exit={{ scale: 0.92, opacity: 0 }}
+              transition={{ type: "spring", stiffness: 320, damping: 26 }}
+              className="card overflow-hidden max-w-3xl w-full"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="card overflow-hidden">
-                <Image
-                  src={selected.src}
-                  alt={selected.alt}
-                  width={1200}
-                  height={800}
-                  className="w-full h-auto max-h-[75vh] object-contain"
-                />
-                <div className="p-4 flex justify-between items-center">
-                  <div>
-                    <p className="font-semibold text-white">{selected.label}</p>
-                    <p className="text-[#64748b] text-sm">{selected.desc}</p>
-                  </div>
-                  <button
-                    onClick={() => setSelected(null)}
-                    className="p-2 text-[#64748b] hover:text-white transition-colors"
-                  >
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                  </button>
-                </div>
+              <Image
+                src={lightbox.src}
+                alt={lightbox.alt}
+                width={1200}
+                height={800}
+                className="w-full h-auto max-h-[70vh] object-contain"
+              />
+              <div
+                className="px-5 py-4 flex items-center justify-between"
+                style={{ borderTop: "1px solid var(--border)" }}
+              >
+                <p className="text-sm font-medium" style={{ color: "var(--text)" }}>
+                  {lightbox.label}
+                </p>
+                <button
+                  onClick={() => setLightbox(null)}
+                  className="p-1.5 rounded transition-colors"
+                  style={{ color: "var(--text-muted)" }}
+                  onMouseEnter={(e) => ((e.currentTarget as HTMLButtonElement).style.color = "var(--text)")}
+                  onMouseLeave={(e) => ((e.currentTarget as HTMLButtonElement).style.color = "var(--text-muted)")}
+                >
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+                    <path d="M1 1l12 12M13 1L1 13" />
+                  </svg>
+                </button>
               </div>
             </motion.div>
           </motion.div>

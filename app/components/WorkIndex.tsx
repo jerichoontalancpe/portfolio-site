@@ -63,7 +63,7 @@ export default function WorkIndex({
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 24 }}
-          transition={{ duration: 0.22, ease: "easeOut" }}
+          transition={{ duration: 0.22, ease: "easeOut" as const }}
         >
           <div className="max-w-3xl mx-auto px-8 py-12">
             {/* Header */}

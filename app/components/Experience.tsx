@@ -1,18 +1,14 @@
 "use client";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 
-const experiences = [
+const jobs = [
   {
     role: "Pre-Sales Technical Engineer",
     company: "Stellar IT Consulting Services OPC",
-    location: "BGC Taguig, City",
-    period: "Jun 15, 2026 – Present",
-    badge: "Current Role",
-    color: "from-emerald-500/15 to-emerald-600/5",
-    border: "border-emerald-500/25",
-    dot: "bg-emerald-400",
-    glow: "shadow-emerald-500/20",
+    location: "BGC Taguig",
+    period: "Jun 2026 – Present",
+    current: true,
     points: [
       "Analyze bidding documents and develop BANTC frameworks for enterprise proposals",
       "Design cloud architectures and prepare detailed cost estimates for client solutions",
@@ -25,11 +21,6 @@ const experiences = [
     company: "Sagesoft Solutions",
     location: "Philippines",
     period: "Jul 2025 – Jun 2026",
-    badge: null,
-    color: "from-sky-500/10 to-sky-600/5",
-    border: "border-sky-500/15",
-    dot: "bg-sky-400",
-    glow: "shadow-sky-500/10",
     note: "Promoted from Technical Support Specialist",
     points: [
       "Analyzed bidding documents and developed BANTC frameworks",
@@ -43,11 +34,6 @@ const experiences = [
     company: "Sagesoft Solutions",
     location: "Philippines",
     period: "Feb 2025 – Jul 2025",
-    badge: null,
-    color: "from-indigo-500/10 to-indigo-600/5",
-    border: "border-indigo-500/15",
-    dot: "bg-indigo-400",
-    glow: "shadow-indigo-500/10",
     note: "Cloud & Internal IT Support",
     points: [
       "Delivered Level 1 support for AWS and cloud-based environments",
@@ -61,133 +47,148 @@ const experiences = [
     company: "Pamantasan ng Lungsod ng San Pablo",
     location: "San Pablo, Laguna",
     period: "Sep 2024 – Mar 2026",
-    badge: null,
-    color: "from-violet-500/10 to-violet-600/5",
-    border: "border-violet-500/15",
-    dot: "bg-violet-400",
-    glow: "shadow-violet-500/10",
     note: "Dept. Chair, BSCpE Major Courses (Sep 2024 – Feb 2025)",
     points: [
       "Taught networking, system administration, and hardware maintenance",
-      "Delivered lectures, labs, and hands-on technical training to 100+ students",
+      "Delivered lectures, labs, and hands-on training to 100+ students",
       "Served as Department Chair for BSCpE Major Courses",
     ],
   },
 ];
 
 export default function Experience() {
-  const [expanded, setExpanded] = useState<number | null>(0);
+  const [open, setOpen] = useState<number>(0);
 
   return (
-    <section id="experience" className="py-28 px-6 relative">
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#080d1a]/60 to-transparent pointer-events-none" />
-
-      <div className="max-w-6xl mx-auto relative">
+    <section id="experience" className="section">
+      <div className="container">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-16"
+          transition={{ duration: 0.5 }}
+          className="mb-10"
         >
-          <p className="section-label mb-3">Experience</p>
-          <h2 className="text-4xl md:text-5xl font-bold">
-            Work <span className="gradient-text">History</span>
+          <p className="section-label">Experience</p>
+          <h2 className="text-3xl font-bold" style={{ color: "var(--text)" }}>
+            Work History
           </h2>
-          <div className="mt-4 h-px w-20 bg-gradient-to-r from-[#38bdf8] to-transparent" />
         </motion.div>
 
-        <div className="relative">
-          {/* Vertical line */}
-          <div className="absolute left-6 top-4 bottom-4 w-px bg-gradient-to-b from-[#38bdf8]/60 via-[#818cf8]/40 to-transparent hidden md:block" />
-
-          <div className="space-y-5">
-            {experiences.map((exp, i) => (
-              <motion.div
+        {/* Two-column tab layout */}
+        <div className="flex flex-col md:flex-row gap-0" style={{ border: "1px solid var(--border)", borderRadius: 8, overflow: "hidden" }}>
+          {/* Tab list */}
+          <div
+            className="flex md:flex-col overflow-x-auto md:overflow-x-visible shrink-0"
+            style={{
+              borderRight: "1px solid var(--border)",
+              borderBottom: "1px solid var(--border)",
+              minWidth: 220,
+              background: "var(--bg-2)",
+            }}
+          >
+            {jobs.map((j, i) => (
+              <button
                 key={i}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
-                className="md:pl-16 relative"
+                onClick={() => setOpen(i)}
+                className="text-left px-5 py-4 text-sm transition-colors relative shrink-0"
+                style={{
+                  background: open === i ? "var(--bg-3)" : "transparent",
+                  color: open === i ? "var(--text)" : "var(--text-muted)",
+                  borderLeft: open === i ? "2px solid var(--blue)" : "2px solid transparent",
+                  fontFamily: open === i ? undefined : undefined,
+                  borderBottom: "1px solid var(--border-soft)",
+                  whiteSpace: "nowrap",
+                }}
+                onMouseEnter={(e) => {
+                  if (open !== i) (e.currentTarget as HTMLButtonElement).style.color = "var(--text-soft)";
+                }}
+                onMouseLeave={(e) => {
+                  if (open !== i) (e.currentTarget as HTMLButtonElement).style.color = "var(--text-muted)";
+                }}
               >
-                {/* Timeline dot */}
-                <div className={`absolute left-3.5 top-6 hidden md:flex items-center justify-center`}>
-                  {i === 0 ? (
-                    <div className="timeline-dot-active" />
-                  ) : (
-                    <div className={`w-3 h-3 rounded-full ${exp.dot} opacity-60`} />
-                  )}
-                </div>
-
-                {/* Card */}
-                <div
-                  className={`card-glow p-0 overflow-hidden cursor-pointer bg-gradient-to-br ${exp.color} border ${exp.border} shadow-lg ${exp.glow}`}
-                  onClick={() => setExpanded(expanded === i ? null : i)}
+                <span className="block font-medium leading-snug">{j.company}</span>
+                <span
+                  className="block mt-0.5"
+                  style={{
+                    fontSize: "0.7rem",
+                    fontFamily: "'SF Mono', monospace",
+                    color: open === i ? "var(--blue)" : "var(--text-muted)",
+                    opacity: 0.8,
+                  }}
                 >
-                  {/* Header */}
-                  <div className="p-6">
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div className="flex items-start gap-4">
-                        <div>
-                          <div className="flex items-center gap-2 flex-wrap mb-0.5">
-                            <h3 className="font-bold text-white text-base md:text-lg">
-                              {exp.role}
-                            </h3>
-                            {i === 0 && (
-                              <span className="badge-current">Current Role</span>
-                            )}
-                          </div>
-                          <p className="text-[#38bdf8] text-sm font-medium">{exp.company}</p>
-                          <div className="flex items-center gap-3 mt-1 flex-wrap">
-                            <span className="text-[#64748b] text-xs">{exp.location}</span>
-                            {exp.note && (
-                              <span className="text-[#818cf8] text-xs">{exp.note}</span>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <span className="text-xs text-[#64748b] bg-[#04070f]/60 px-3 py-1 rounded-full border border-[#38bdf8]/10 shrink-0">
-                          {exp.period}
-                        </span>
-                        <motion.div
-                          animate={{ rotate: expanded === i ? 180 : 0 }}
-                          transition={{ duration: 0.2 }}
-                          className="text-[#64748b] shrink-0"
-                        >
-                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                          </svg>
-                        </motion.div>
-                      </div>
-                    </div>
-
-                    {/* Bullet points with expand */}
-                    {expanded === i && (
-                      <motion.ul
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        className="mt-5 space-y-2 pl-10 border-t border-white/5 pt-4"
-                      >
-                        {exp.points.map((p, j) => (
-                          <motion.li
-                            key={j}
-                            initial={{ opacity: 0, x: -10 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: j * 0.05 }}
-                            className="text-[#94a3b8] text-sm flex gap-2"
-                          >
-                            <span className="text-[#38bdf8] mt-0.5 shrink-0">▸</span>
-                            {p}
-                          </motion.li>
-                        ))}
-                      </motion.ul>
-                    )}
-                  </div>
-                </div>
-              </motion.div>
+                  {j.period}
+                </span>
+              </button>
             ))}
+          </div>
+
+          {/* Panel */}
+          <div className="flex-1 p-8" style={{ background: "var(--bg-2)", minHeight: 280 }}>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={open}
+                initial={{ opacity: 0, x: 12 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -8 }}
+                transition={{ duration: 0.22, ease: "easeOut" as const }}
+              >
+                <div className="flex flex-wrap items-start justify-between gap-3 mb-1">
+                  <div>
+                    <h3 className="text-lg font-semibold" style={{ color: "var(--text)" }}>
+                      {jobs[open].role}
+                      {jobs[open].current && (
+                        <span
+                          className="ml-2 text-xs px-2 py-0.5 rounded-full align-middle"
+                          style={{
+                            background: "rgba(63,185,80,0.12)",
+                            color: "var(--green)",
+                            border: "1px solid rgba(63,185,80,0.3)",
+                            fontFamily: "'SF Mono', monospace",
+                          }}
+                        >
+                          Current
+                        </span>
+                      )}
+                    </h3>
+                    <p className="text-sm mt-0.5" style={{ color: "var(--blue)" }}>
+                      {jobs[open].company}
+                    </p>
+                  </div>
+                  <span
+                    style={{
+                      fontSize: "0.75rem",
+                      fontFamily: "'SF Mono', monospace",
+                      color: "var(--text-muted)",
+                    }}
+                  >
+                    {jobs[open].location}
+                  </span>
+                </div>
+
+                {jobs[open].note && (
+                  <p
+                    className="text-xs mt-1 mb-5"
+                    style={{ color: "var(--text-muted)", fontStyle: "italic" }}
+                  >
+                    {jobs[open].note}
+                  </p>
+                )}
+
+                <ul className="bullet-list mt-5">
+                  {jobs[open].points.map((p, i) => (
+                    <motion.li
+                      key={i}
+                      initial={{ opacity: 0, x: 8 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: i * 0.06 }}
+                    >
+                      {p}
+                    </motion.li>
+                  ))}
+                </ul>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </div>
