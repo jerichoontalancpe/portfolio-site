@@ -136,19 +136,21 @@ function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
 function SectionHeading({ num, title }: { num: string; title: string }) {
   return (
     <div style={{ display: "flex", alignItems: "center", gap: "1rem", marginBottom: "2.5rem" }}>
-      <span style={{ ...mono, fontSize: "0.72rem", color: "var(--ink-faint)", letterSpacing: "0.08em", flexShrink: 0 }}>
+      <span style={{ ...mono, fontSize: "0.75rem", color: "var(--ink-faint)", letterSpacing: "0.1em", flexShrink: 0, fontWeight: 500 }}>
         {num}
       </span>
-      <h2 style={{ fontSize: "1.5rem", fontWeight: 700, color: "var(--ink)", letterSpacing: "-0.025em", whiteSpace: "nowrap", flexShrink: 0 }}>
+      <h2 style={{ fontSize: "1.65rem", fontWeight: 800, color: "var(--ink)", letterSpacing: "-0.03em", whiteSpace: "nowrap", flexShrink: 0 }}>
         {title}
       </h2>
-      <div style={{ flex: 1, height: 1, background: "linear-gradient(to right, var(--border-mid), transparent)" }} />
+      <div style={{ flex: 1, height: 1, background: "linear-gradient(to right, #c0c0c0, transparent)" }} />
     </div>
   );
 }
 
 function Divider() {
-  return <div style={{ height: 1, background: "var(--border)", margin: "0" }} />;
+  return (
+    <div style={{ height: 1, background: "linear-gradient(to right, transparent, #c8c8c8 20%, #c8c8c8 80%, transparent)" }} />
+  );
 }
 
 /* ── Experience tabs ────────────────────────────────────────── */
@@ -314,64 +316,74 @@ export default function Desk() {
       <div className="progress-bar" style={{ width: `${progress}%` }} />
 
       {/* ── Top-Left ─────────────────────────────────────────── */}
-      <div className="pinned" style={{ top: 24, left: 28 }}>
-        <p style={{ fontSize: 14, fontWeight: 700, color: "var(--ink)", letterSpacing: "-0.02em" }}>
-          Jericho Ontalan
-        </p>
-        <p style={{ fontSize: 11, color: "var(--ink-muted)", ...mono, marginTop: 3 }}>
-          Engineer · Designer
-        </p>
-      </div>
-
-      {/* ── Top-Right ─────────────────────────────────────────── */}
-      <div className="pinned" style={{ top: 24, right: 28, display: "flex", alignItems: "center", gap: 20 }}>
-        <button className="top-link" onClick={() => setShowIndex(true)}>Work Index</button>
-        <a href="#contact" className="top-link">Contact</a>
-        <a href="/Ontalan-Jericho-CV-2026.pdf" target="_blank" rel="noopener noreferrer" className="top-link">CV</a>
-      </div>
-
-      {/* ── Bottom-Left — section links ───────────────────────── */}
-      <div className="pinned" style={{ bottom: 24, left: 28, display: "flex", alignItems: "center", gap: 14 }}>
-        {["about", "experience", "projects", "design"].map((s) => (
-          <a key={s} href={`#${s}`} className="top-link" style={{ fontSize: "0.72rem", ...mono, letterSpacing: "0.06em", textTransform: "capitalize" }}>{s}</a>
-        ))}
-      </div>
-
-      {/* ── Bottom-Right ─────────────────────────────────────── */}
-      <div className="pinned" style={{ bottom: 24, right: 28, display: "flex", alignItems: "center", gap: 14 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-          <span className="avail-dot" />
-          <span style={{ fontSize: 11, color: "var(--ink-muted)", ...mono }}>Open to Work</span>
+      <div className="pinned" style={{ top: 0, left: 0, right: 0, height: 56, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 28px", background: "rgba(255,255,255,0.82)", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", borderBottom: "1px solid rgba(0,0,0,0.07)", zIndex: 90 }}>
+        <div>
+          <span style={{ fontSize: 13.5, fontWeight: 700, color: "var(--ink)", letterSpacing: "-0.02em" }}>
+            Jericho Ontalan
+          </span>
+          <span style={{ ...mono, fontSize: 10.5, color: "var(--ink-muted)", marginLeft: 10 }}>
+            Technical Pre-Sales Engineer
+          </span>
         </div>
-        <div style={{ width: 1, height: 14, background: "var(--border-mid)" }} />
-        {[
-          { href: "https://github.com/jerichoontalancpe", label: "GitHub", icon: <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" /></svg> },
-          { href: "https://www.linkedin.com/in/jericho-ontalan-ab622b312/", label: "LinkedIn", icon: <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg> },
-        ].map(({ href, label, icon }) => (
-          <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}
-            style={{ color: "var(--ink-faint)", lineHeight: 0, transition: "color 0.15s" }}
-            onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "var(--ink)")}
-            onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "var(--ink-faint)")}
-          >{icon}</a>
-        ))}
+        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+          <button className="top-link" onClick={() => setShowIndex(true)}>Work Index</button>
+          <a href="#contact" className="top-link">Contact</a>
+          <a href="/Ontalan-Jericho-CV-2026.pdf" target="_blank" rel="noopener noreferrer" className="top-link">CV</a>
+        </div>
+      </div>
+
+      {/* ── Bottom bar ───────────────────────────────────────── */}
+      <div className="pinned" style={{ bottom: 0, left: 0, right: 0, height: 44, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 28px", background: "rgba(255,255,255,0.82)", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", borderTop: "1px solid rgba(0,0,0,0.07)" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+          {["about", "experience", "projects", "design"].map((s) => (
+            <a key={s} href={`#${s}`} className="top-link" style={{ fontSize: "0.7rem", ...mono, letterSpacing: "0.06em", textTransform: "capitalize" }}>{s}</a>
+          ))}
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+            <span className="avail-dot" />
+            <span style={{ fontSize: 10.5, color: "var(--ink-muted)", ...mono }}>Open to Work</span>
+          </div>
+          <div style={{ width: 1, height: 14, background: "var(--border-mid)" }} />
+          {[
+            { href: "https://github.com/jerichoontalancpe", label: "GitHub", icon: <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" /></svg> },
+            { href: "https://www.linkedin.com/in/jericho-ontalan-ab622b312/", label: "LinkedIn", icon: <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg> },
+          ].map(({ href, label, icon }) => (
+            <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}
+              style={{ color: "var(--ink-faint)", lineHeight: 0, transition: "color 0.15s" }}
+              onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "var(--ink)")}
+              onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "var(--ink-faint)")}
+            >{icon}</a>
+          ))}
+        </div>
       </div>
 
       {/* ── Scrollable canvas ────────────────────────────────── */}
-      <div ref={scrollRef} className="canvas-scroll dot-bg" style={{ paddingTop: 64, paddingBottom: 80 }}>
+      <div ref={scrollRef} className="canvas-scroll dot-bg" style={{ paddingTop: 56, paddingBottom: 44 }}>
         <div className="container">
 
           {/* ══ HERO ══════════════════════════════════════════ */}
-          <section style={{ minHeight: "92vh", display: "flex", alignItems: "center" }}>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: "3rem", alignItems: "center", width: "100%" }}>
+          <section style={{ minHeight: "92vh", display: "flex", alignItems: "center", position: "relative", overflow: "hidden" }}>
+            {/* Ghost background text */}
+            <div aria-hidden style={{
+              position: "absolute", right: -20, top: "50%", transform: "translateY(-50%)",
+              fontSize: "clamp(10rem, 18vw, 18rem)", fontWeight: 900, color: "transparent",
+              WebkitTextStroke: "1px rgba(0,0,0,0.055)", letterSpacing: "-0.05em",
+              lineHeight: 1, userSelect: "none", pointerEvents: "none", whiteSpace: "nowrap",
+              zIndex: 0,
+            }}>
+              JO
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: "3rem", alignItems: "center", width: "100%", position: "relative", zIndex: 1 }}>
               <motion.div
                 initial={{ opacity: 0, y: 28 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, ease: "easeOut" as const }}
               >
                 <p style={{ ...mono, fontSize: "0.7rem", color: "var(--ink-muted)", letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: "0.75rem" }}>
-                  Pre-Sales Technical Engineer
+                  Technical Pre-Sales Engineer
                 </p>
-                <h1 style={{ fontSize: "clamp(2.8rem, 5.5vw, 4rem)", fontWeight: 800, color: "var(--ink)", letterSpacing: "-0.035em", lineHeight: 1.08, marginBottom: "1.25rem", marginTop: "0.4rem" }}>
+                <h1 style={{ fontSize: "clamp(3rem, 6vw, 4.5rem)", fontWeight: 900, color: "var(--ink)", letterSpacing: "-0.04em", lineHeight: 1.03, marginBottom: "1.4rem", marginTop: "0.4rem" }}>
                   Jericho<br />Ontalan.
                 </h1>
                 <p style={{ fontSize: "1.025rem", color: "var(--ink-muted)", lineHeight: 1.8, maxWidth: 500, marginBottom: "1.75rem" }}>
@@ -420,9 +432,27 @@ export default function Desk() {
                 className="hidden lg:flex"
               >
                 <div style={{ position: "relative" }}>
-                  <div style={{ position: "absolute", inset: 0, borderRadius: 10, border: "1px solid var(--border-mid)", transform: "translate(8px, 8px)", zIndex: 0 }} />
-                  <div style={{ position: "relative", width: 280, height: 320, borderRadius: 10, overflow: "hidden", border: "1px solid var(--border)", zIndex: 1, background: "#f5f5f5" }}>
+                  {/* Offset frame */}
+                  <div style={{
+                    position: "absolute", inset: 0, borderRadius: 12,
+                    border: "1.5px solid #c0c0c0",
+                    transform: "translate(10px, 10px)", zIndex: 0,
+                  }} />
+                  {/* Second offset for depth */}
+                  <div style={{
+                    position: "absolute", inset: 0, borderRadius: 12,
+                    border: "1px solid #e0e0e0",
+                    transform: "translate(20px, 20px)", zIndex: 0,
+                  }} />
+                  <div style={{
+                    position: "relative", width: 288, height: 336, borderRadius: 12,
+                    overflow: "hidden", border: "1.5px solid #d0d0d0", zIndex: 1,
+                    background: "#f0f0f0",
+                    boxShadow: "0 20px 60px rgba(0,0,0,0.12)",
+                  }}>
                     <Image src="/profile.jpg" alt="Jericho Ontalan" fill style={{ objectFit: "cover" }} priority />
+                    {/* Subtle vignette */}
+                    <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.08) 100%)", pointerEvents: "none" }} />
                   </div>
                 </div>
               </motion.div>
