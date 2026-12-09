@@ -1,51 +1,79 @@
 "use client";
 import { motion } from "framer-motion";
 
+const education = [
+  {
+    degree: "Bachelor of Science in Computer Engineering",
+    school: "Pamantasan ng Lungsod ng San Pablo",
+    location: "San Pablo, Laguna",
+    period: "2020 – 2024",
+    icon: "🎓",
+    color: "from-sky-500/15 to-sky-600/5",
+    border: "border-sky-500/20",
+    tags: ["BSCpE", "Computer Engineering"],
+    note: "Graduated 2024",
+  },
+];
+
 export default function Education() {
   return (
-    <section id="education" className="py-24 px-6 max-w-6xl mx-auto">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-      >
-        <p className="text-[#3b82f6] text-sm font-medium tracking-widest uppercase mb-2">Education</p>
-        <h2 className="text-3xl md:text-4xl font-bold mb-12">Academic Background</h2>
-      </motion.div>
+    <section id="education" className="py-28 px-6 relative">
+      <div className="max-w-6xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mb-16"
+        >
+          <p className="section-label mb-3">Education</p>
+          <h2 className="text-4xl md:text-5xl font-bold">
+            Academic <span className="gradient-text">Background</span>
+          </h2>
+          <div className="mt-4 h-px w-20 bg-gradient-to-r from-[#38bdf8] to-transparent" />
+        </motion.div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="card p-8"
-      >
-        <div className="flex flex-col md:flex-row md:items-start gap-6">
-          <div className="text-5xl shrink-0">🎓</div>
-          <div className="flex-1">
-            <div className="flex flex-wrap justify-between items-start gap-2 mb-3">
-              <div>
-                <h3 className="text-xl font-bold mb-1">Bachelor of Science in Computer Engineering</h3>
-                <p className="text-[#3b82f6] font-medium">Pamantasan ng Lungsod ng San Pablo</p>
+        <div className="grid md:grid-cols-1 gap-5 max-w-3xl">
+          {education.map((ed, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              className={`card-glow p-6 bg-gradient-to-br ${ed.color} border ${ed.border}`}
+            >
+              <div className="flex items-start gap-5">
+                <div className="text-3xl">{ed.icon}</div>
+                <div className="flex-1">
+                  <div className="flex flex-wrap justify-between items-start gap-2 mb-2">
+                    <div>
+                      <h3 className="font-bold text-white text-base md:text-lg leading-snug">
+                        {ed.degree}
+                      </h3>
+                      <p className="text-[#38bdf8] text-sm font-medium mt-1">{ed.school}</p>
+                      <p className="text-[#64748b] text-xs mt-0.5">📍 {ed.location}</p>
+                    </div>
+                    <div className="text-right">
+                      <span className="text-xs text-[#64748b] bg-[#04070f]/60 px-3 py-1 rounded-full border border-[#38bdf8]/10">
+                        {ed.period}
+                      </span>
+                      {ed.note && (
+                        <p className="text-[#34d399] text-xs mt-1.5">{ed.note}</p>
+                      )}
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap gap-2 mt-3">
+                    {ed.tags.map((tag) => (
+                      <span key={tag} className="tag">{tag}</span>
+                    ))}
+                  </div>
+                </div>
               </div>
-              <span className="text-[#94a3b8] text-sm bg-[#0a0f1e] px-3 py-1 rounded-full shrink-0">2020 – 2024</span>
-            </div>
-            <p className="text-[#94a3b8] text-sm leading-relaxed mb-4">
-              Completed a four-year program covering computer hardware, networking, system administration,
-              embedded systems, and software development. Gained hands-on experience through laboratory
-              work and real-world technical projects.
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {["Computer Networks", "System Administration", "Embedded Systems", "Hardware Maintenance", "Software Engineering", "IT Infrastructure"].map((tag) => (
-                <span key={tag} className="px-3 py-1 bg-[#3b82f6]/10 text-[#3b82f6] rounded-full text-xs">
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
+            </motion.div>
+          ))}
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
