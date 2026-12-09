@@ -9,14 +9,14 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Jericho Ontalan | Pre-Sales Technical Engineer",
+  title: "Jericho Ontalan",
   description:
-    "Computer Engineer & Pre-Sales Technical Engineer at Stellar IT Consulting Services. Specializing in cloud solutions, IT infrastructure, and solution architecture.",
+    "Pre-Sales Technical Engineer & Computer Engineer — cloud solutions, IT infrastructure, graphic design.",
   metadataBase: new URL("https://portfolio-site-green-nine.vercel.app"),
   openGraph: {
-    title: "Jericho Ontalan | Pre-Sales Technical Engineer",
+    title: "Jericho Ontalan",
     description:
-      "Computer Engineer & Pre-Sales Technical Engineer at Stellar IT Consulting Services. Specializing in cloud solutions, IT infrastructure, and solution architecture.",
+      "Pre-Sales Technical Engineer & Computer Engineer — cloud solutions, IT infrastructure, graphic design.",
     images: [{ url: "/profile.jpg", width: 224, height: 224, alt: "Jericho Ontalan" }],
   },
 };
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={inter.variable}>
-      <body className={`${inter.className} antialiased`}>{children}</body>
+      <body className={inter.className}>{children}</body>
     </html>
   );
 }
