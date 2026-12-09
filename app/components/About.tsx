@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 
 const highlights = [
   {
-    icon: "☁️",
     label: "Cloud & Pre-Sales",
     desc: "AWS environments, solution design, BANTC frameworks, cost estimation",
     color: "from-sky-500/20 to-sky-600/5",
@@ -11,7 +10,6 @@ const highlights = [
     accent: "#38bdf8",
   },
   {
-    icon: "🖥️",
     label: "IT Infrastructure",
     desc: "System admin, networking, hardware maintenance & cloud support",
     color: "from-indigo-500/20 to-indigo-600/5",
@@ -19,7 +17,6 @@ const highlights = [
     accent: "#818cf8",
   },
   {
-    icon: "🎓",
     label: "Educator",
     desc: "CpE instructor at PLSP — 100+ students, networking & system labs",
     color: "from-emerald-500/20 to-emerald-600/5",
@@ -27,7 +24,6 @@ const highlights = [
     accent: "#34d399",
   },
   {
-    icon: "🎨",
     label: "Graphic Design",
     desc: "Visual branding, infographics & print content for organizations",
     color: "from-pink-500/20 to-pink-600/5",
@@ -37,9 +33,9 @@ const highlights = [
 ];
 
 const info = [
-  { icon: "✉️", label: "jerichoontalancpe@gmail.com", href: "mailto:jerichoontalancpe@gmail.com" },
-  { icon: "📍", label: "BGC Taguig (Work) · Victoria, Laguna (Permanent)" },
-  { icon: "📞", label: "0970 139 0045" },
+  { label: "jerichoontalancpe@gmail.com", href: "mailto:jerichoontalancpe@gmail.com" },
+  { label: "BGC Taguig (Work) · Victoria, Laguna (Permanent)" },
+  { label: "0970 139 0045" },
 ];
 
 export default function About() {
@@ -85,9 +81,8 @@ export default function About() {
 
             {/* Contact info */}
             <div className="pt-4 space-y-2.5 border-t border-[#38bdf8]/10">
-              {info.map(({ icon, label, href }, i) => (
+            {info.map(({ label, href }, i) => (
                 <div key={i} className="flex items-center gap-3 text-sm text-[#64748b]">
-                  <span>{icon}</span>
                   {href ? (
                     <a href={href} className="text-[#38bdf8] hover:underline underline-offset-2 transition-colors">
                       {label}
@@ -117,7 +112,6 @@ export default function About() {
                 transition={{ duration: 0.4, delay: 0.1 + i * 0.08 }}
                 className={`card-glow p-5 bg-gradient-to-br ${h.color} ${h.border} border`}
               >
-                <div className="text-2xl mb-3">{h.icon}</div>
                 <p className="font-semibold text-sm text-white mb-1.5">{h.label}</p>
                 <p className="text-[#64748b] text-xs leading-relaxed">{h.desc}</p>
               </motion.div>

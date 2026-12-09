@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 const skillGroups = [
   {
     category: "Cloud & Infrastructure",
-    icon: "☁️",
     color: "text-sky-400",
     bg: "from-sky-500/10 to-sky-600/5",
     border: "border-sky-500/20",
@@ -12,7 +11,6 @@ const skillGroups = [
   },
   {
     category: "Networking",
-    icon: "🌐",
     color: "text-indigo-400",
     bg: "from-indigo-500/10 to-indigo-600/5",
     border: "border-indigo-500/20",
@@ -20,7 +18,6 @@ const skillGroups = [
   },
   {
     category: "Pre-Sales & Business",
-    icon: "💼",
     color: "text-emerald-400",
     bg: "from-emerald-500/10 to-emerald-600/5",
     border: "border-emerald-500/20",
@@ -28,7 +25,6 @@ const skillGroups = [
   },
   {
     category: "Development",
-    icon: "💻",
     color: "text-violet-400",
     bg: "from-violet-500/10 to-violet-600/5",
     border: "border-violet-500/20",
@@ -36,7 +32,6 @@ const skillGroups = [
   },
   {
     category: "Creative & Design",
-    icon: "🎨",
     color: "text-pink-400",
     bg: "from-pink-500/10 to-pink-600/5",
     border: "border-pink-500/20",
@@ -44,7 +39,6 @@ const skillGroups = [
   },
   {
     category: "Soft Skills",
-    icon: "🧠",
     color: "text-amber-400",
     bg: "from-amber-500/10 to-amber-600/5",
     border: "border-amber-500/20",
@@ -57,21 +51,18 @@ const certifications = [
     name: "CCNA Training",
     org: "MNET IT Solutions Inc.",
     date: "Mar 2026",
-    icon: "🌐",
     color: "text-sky-400",
   },
   {
     name: "Lean Six Sigma Yellow Belt",
     org: "6 Sigma Belt Guru Inc.",
     date: "Aug 2025",
-    icon: "📊",
     color: "text-emerald-400",
   },
   {
     name: "Basic Occupational Health & Safety",
     org: "Serendipity Multi Purpose Cooperative",
     date: "Nov 2024",
-    icon: "🛡️",
     color: "text-violet-400",
   },
 ];
@@ -107,7 +98,6 @@ export default function Skills() {
               className={`card-glow p-6 bg-gradient-to-br ${group.bg} border ${group.border}`}
             >
               <div className="flex items-center gap-2 mb-4">
-                <span className="text-xl">{group.icon}</span>
                 <h3 className={`font-semibold text-sm ${group.color}`}>{group.category}</h3>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -126,9 +116,7 @@ export default function Skills() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h3 className="text-xl font-bold mb-6 flex items-center gap-2">
-            <span>🏅</span> Certifications & Trainings
-          </h3>
+          <h3 className="text-xl font-bold mb-6">Certifications & Trainings</h3>
           <div className="grid md:grid-cols-3 gap-5">
             {certifications.map((cert, i) => (
               <motion.div
@@ -139,13 +127,10 @@ export default function Skills() {
                 transition={{ duration: 0.4, delay: i * 0.08 }}
                 className="card-glow p-5 group"
               >
-                <div className="flex items-start gap-4">
-                  <div className="text-2xl">{cert.icon}</div>
-                  <div>
-                    <p className={`font-semibold text-sm ${cert.color}`}>{cert.name}</p>
-                    <p className="text-[#64748b] text-xs mt-1">{cert.org}</p>
-                    <p className="text-[#38bdf8] text-xs mt-1 opacity-70">{cert.date}</p>
-                  </div>
+                <div>
+                  <p className={`font-semibold text-sm ${cert.color}`}>{cert.name}</p>
+                  <p className="text-[#64748b] text-xs mt-1">{cert.org}</p>
+                  <p className="text-[#38bdf8] text-xs mt-1 opacity-70">{cert.date}</p>
                 </div>
               </motion.div>
             ))}

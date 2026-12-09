@@ -109,12 +109,8 @@ export default function Contact() {
           </div>
 
           <div className="flex justify-center gap-6 pt-2 text-[#64748b] text-xs flex-wrap border-t border-[#38bdf8]/8 pt-4">
-            <span className="flex items-center gap-1.5">
-              <span className="text-[#38bdf8]">📍</span> BGC Taguig, Philippines
-            </span>
-            <span className="flex items-center gap-1.5">
-              <span className="text-[#38bdf8]">📞</span> 0970 139 0045
-            </span>
+            <span>BGC Taguig, Philippines</span>
+            <span>0970 139 0045</span>
           </div>
         </motion.div>
       </div>

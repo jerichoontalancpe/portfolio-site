@@ -13,7 +13,6 @@ const experiences = [
     border: "border-emerald-500/25",
     dot: "bg-emerald-400",
     glow: "shadow-emerald-500/20",
-    icon: "🏢",
     points: [
       "Analyze bidding documents and develop BANTC frameworks for enterprise proposals",
       "Design cloud architectures and prepare detailed cost estimates for client solutions",
@@ -31,7 +30,6 @@ const experiences = [
     border: "border-sky-500/15",
     dot: "bg-sky-400",
     glow: "shadow-sky-500/10",
-    icon: "☁️",
     note: "Promoted from Technical Support Specialist",
     points: [
       "Analyzed bidding documents and developed BANTC frameworks",
@@ -50,7 +48,6 @@ const experiences = [
     border: "border-indigo-500/15",
     dot: "bg-indigo-400",
     glow: "shadow-indigo-500/10",
-    icon: "🔧",
     note: "Cloud & Internal IT Support",
     points: [
       "Delivered Level 1 support for AWS and cloud-based environments",
@@ -69,7 +66,6 @@ const experiences = [
     border: "border-violet-500/15",
     dot: "bg-violet-400",
     glow: "shadow-violet-500/10",
-    icon: "🎓",
     note: "Dept. Chair, BSCpE Major Courses (Sep 2024 – Feb 2025)",
     points: [
       "Taught networking, system administration, and hardware maintenance",
@@ -133,7 +129,6 @@ export default function Experience() {
                   <div className="p-6">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="flex items-start gap-4">
-                        <div className="text-2xl mt-0.5">{exp.icon}</div>
                         <div>
                           <div className="flex items-center gap-2 flex-wrap mb-0.5">
                             <h3 className="font-bold text-white text-base md:text-lg">
@@ -145,9 +140,9 @@ export default function Experience() {
                           </div>
                           <p className="text-[#38bdf8] text-sm font-medium">{exp.company}</p>
                           <div className="flex items-center gap-3 mt-1 flex-wrap">
-                            <span className="text-[#64748b] text-xs">📍 {exp.location}</span>
+                            <span className="text-[#64748b] text-xs">{exp.location}</span>
                             {exp.note && (
-                              <span className="text-[#818cf8] text-xs">↑ {exp.note}</span>
+                              <span className="text-[#818cf8] text-xs">{exp.note}</span>
                             )}
                           </div>
                         </div>
