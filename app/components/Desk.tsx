@@ -52,17 +52,38 @@ type ItemDef = {
   sticker?: string;
 };
 
+// Layout intent:
+// Cards — centered horizontal row, vertically in the middle third of the screen.
+//   Each card is 204px wide. At 1440px wide:
+//   Left card  starts at ~18% (~260px)
+//   Center card starts at ~40% (~576px)
+//   Right card  starts at ~62% (~893px)
+//   All cards sit around 30% from the top so they're clearly visible.
+// Stickers — placed in corners and margins, framing the cards without overlapping them.
 const INITIAL: ItemDef[] = [
-  { id: "p-laguna",   kind: "project", projectId: "laguna",   xPct: 0.10, yPct: 0.17, rotate: -2.5, zIndex: 1 },
-  { id: "p-plsp",     kind: "project", projectId: "plsp",     xPct: 0.50, yPct: 0.11, rotate:  1.8, zIndex: 2 },
-  { id: "p-tasks",    kind: "project", projectId: "tasks",    xPct: 0.68, yPct: 0.46, rotate: -1.2, zIndex: 3 },
-  { id: "s-star",     kind: "sticker", sticker: "star",       xPct: 0.44, yPct: 0.60, rotate: 12,   zIndex: 4 },
-  { id: "s-hire",     kind: "sticker", sticker: "hire",       xPct: 0.30, yPct: 0.42, rotate: -8,   zIndex: 5 },
-  { id: "s-listen",   kind: "sticker", sticker: "listen",     xPct: 0.56, yPct: 0.70, rotate:  2.5, zIndex: 6 },
-  { id: "s-location", kind: "sticker", sticker: "location",   xPct: 0.17, yPct: 0.63, rotate: -4,   zIndex: 7 },
-  { id: "s-avail",    kind: "sticker", sticker: "avail",      xPct: 0.76, yPct: 0.22, rotate:  6,   zIndex: 8 },
-  { id: "s-skills",   kind: "sticker", sticker: "skills",     xPct: 0.07, yPct: 0.38, rotate: -3,   zIndex: 9 },
-  { id: "s-doodle",   kind: "sticker", sticker: "doodle",     xPct: 0.37, yPct: 0.22, rotate:  8,   zIndex: 10 },
+  // ── Project cards: clean horizontal row, center of desk ──
+  { id: "p-laguna",   kind: "project", projectId: "laguna",   xPct: 0.17, yPct: 0.28, rotate: -1.5, zIndex: 1 },
+  { id: "p-plsp",     kind: "project", projectId: "plsp",     xPct: 0.40, yPct: 0.26, rotate:  0.8, zIndex: 2 },
+  { id: "p-tasks",    kind: "project", projectId: "tasks",    xPct: 0.63, yPct: 0.29, rotate: -0.6, zIndex: 3 },
+
+  // ── Stickers: corners and margins, framing the desk ──
+
+  // Top-left corner area — "Desk Doodle" and "Skills"
+  { id: "s-doodle",   kind: "sticker", sticker: "doodle",     xPct: 0.04, yPct: 0.11, rotate:  3,   zIndex: 4 },
+  { id: "s-skills",   kind: "sticker", sticker: "skills",     xPct: 0.04, yPct: 0.60, rotate: -2,   zIndex: 5 },
+
+  // Top-right corner area — "Available" badge
+  { id: "s-avail",    kind: "sticker", sticker: "avail",      xPct: 0.82, yPct: 0.10, rotate:  2,   zIndex: 6 },
+
+  // Right side, below cards — "Hire Me" stamp
+  { id: "s-hire",     kind: "sticker", sticker: "hire",       xPct: 0.84, yPct: 0.44, rotate: -5,   zIndex: 7 },
+
+  // Bottom-center area — "Now Playing" and "Location"
+  { id: "s-listen",   kind: "sticker", sticker: "listen",     xPct: 0.36, yPct: 0.72, rotate:  1.5, zIndex: 8 },
+  { id: "s-location", kind: "sticker", sticker: "location",   xPct: 0.62, yPct: 0.74, rotate: -2.5, zIndex: 9 },
+
+  // Top-center, above the row — chrome star accent
+  { id: "s-star",     kind: "sticker", sticker: "star",       xPct: 0.56, yPct: 0.11, rotate: 15,   zIndex: 10 },
 ];
 
 /* ── Polaroid ───────────────────────────────────────────────── */
@@ -92,6 +113,47 @@ function Sticker({ name }: { name: string }) {
   if (name === "skills")   return <div className="sticker"><SkillsSticker /></div>;
   if (name === "doodle")   return <div className="sticker"><DeskDoodleSticker /></div>;
   return null;
+}
+
+/* ── Desk hint (fades after 4s) ─────────────────────────────── */
+function DeskHint() {
+  const [visible, setVisible] = useState(true);
+  useEffect(() => {
+    const t = setTimeout(() => setVisible(false), 4000);
+    return () => clearTimeout(t);
+  }, []);
+  return (
+    <AnimatePresence>
+      {visible && (
+        <motion.div
+          initial={{ opacity: 0, y: 4 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.4 }}
+          style={{
+            position: "fixed",
+            bottom: 68,
+            left: "50%",
+            transform: "translateX(-50%)",
+            display: "flex",
+            alignItems: "center",
+            gap: 10,
+            background: "rgba(255,255,255,0.9)",
+            border: "1px solid #e5e5e5",
+            borderRadius: 20,
+            padding: "6px 16px",
+            pointerEvents: "none",
+            zIndex: 80,
+            backdropFilter: "blur(6px)",
+          }}
+        >
+          <span style={{ fontSize: 10, fontFamily: "'SF Mono', monospace", color: "#8a8a8a", letterSpacing: "0.08em" }}>
+            drag cards · click to open · use Work Index for full view
+          </span>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
 }
 
 /* ── Desk ───────────────────────────────────────────────────── */
@@ -262,7 +324,7 @@ export default function Desk() {
           Jericho Ontalan
         </p>
         <p style={{ fontSize: 11, color: "#8a8a8a", fontFamily: "'SF Mono', monospace", marginTop: 3 }}>
-          Engineer · Designer — drag things around
+          Engineer · Designer
         </p>
       </div>
 
@@ -317,6 +379,9 @@ export default function Desk() {
           </motion.p>
         )}
       </AnimatePresence>
+
+      {/* ── Desk instruction hint (fades after 4s) ───────────── */}
+      {!gravityOn && <DeskHint />}
 
       {/* ── Project drawer ───────────────────────────────────── */}
       <ProjectDrawer project={openProject} onClose={() => setOpenProject(null)} />
